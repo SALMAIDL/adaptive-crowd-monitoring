@@ -15,7 +15,7 @@ SEED = 42
 
 class ReplayBuffer:
     """Tampon circulaire d'échantillons passés (x de forme (2,), y de forme (1,))."""
-    def _init_(self, capacity: int = 500, seed: int = SEED):
+    def __init__(self, capacity: int = 500, seed: int = SEED):
         self.buffer = deque(maxlen=capacity)
         self.rng = random.Random(seed)
 
@@ -28,7 +28,7 @@ class ReplayBuffer:
         return (torch.stack([b[0] for b in batch]),
                 torch.stack([b[1] for b in batch]))
 
-    def _len_(self) -> int:
+    def __len__(self) -> int:
         return len(self.buffer)
 
 
