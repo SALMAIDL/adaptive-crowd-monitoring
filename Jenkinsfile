@@ -8,7 +8,7 @@ pipeline {
             }
         }
 
-                stage('Build') {
+        stage('Build') {
             steps {
                 sh '''
                     python -m venv venv
@@ -23,6 +23,13 @@ pipeline {
             steps {
                 sh 'venv/bin/python -m pytest -v'
             }
+        }
+    }
+
+    post {
+        success {
+            sh 'mkdir -p dist && python -m zipfile -c dist/adaptive-crowd-monitoring.zip src requirements.txt'
+            archiveArtifacts artifacts: 'dist/*.zip', fingerprint: true
         }
     }
 }
