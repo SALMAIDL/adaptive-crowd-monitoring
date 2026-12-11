@@ -8,13 +8,13 @@ pipeline {
             }
         }
 
-        stage('Build') {
+                stage('Build') {
             steps {
                 sh '''
                     python -m venv venv
                     venv/bin/pip install --upgrade pip
+                    venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
                     venv/bin/pip install -r requirements.txt
-                    venv/bin/pip install pytest
                 '''
             }
         }
