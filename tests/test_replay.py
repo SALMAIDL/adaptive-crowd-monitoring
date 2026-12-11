@@ -6,8 +6,8 @@ from src.replay import ReplayBuffer, train_online_with_replay
 
 class TinyModel(nn.Module):
     """Modèle jouet à l'interface (x, état) -> (prédiction, état)."""
-    def _init_(self):
-        super()._init_()
+    def __init__(self):
+        super().__init__()
         self.layer = nn.Linear(2, 1)
 
     def forward(self, x, state=None):
