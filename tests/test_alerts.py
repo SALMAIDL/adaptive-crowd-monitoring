@@ -9,3 +9,7 @@ def test_alert_levels():
 
 def test_count_alerts():
     assert count_alerts([1.0, 4.3, 5.0, 2.0]) == 2
+
+def test_echec_volontaire():
+    assert 1 == 2
+
