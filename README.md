@@ -37,3 +37,5 @@ Encadrement : [Nom de l'enseignant] — ENSA Khouribga, module DevOps, 2026-2027
 ## Gestion de projet
 Backlog et suivi sur Jira (clé du projet : `ACMG`).# adaptive-crowd-monitoring
 Prédiction de l'affluence dans les espaces publics avec MLP, RNN, LSTM et GRU, et adaptation au concept drift
+
+Test du declenchement Jenkins par webhook.
